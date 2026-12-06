@@ -1,11 +1,11 @@
 const app = {
     // 1. Dastur holati (State)
     state: {
-        userData: {}, 
-        currentQ: 0, 
-        score: 0, 
-        timer: null, 
-        timeLeft: 20 * 60, 
+
+        currentQ: 0,
+        score: 0,
+        timer: null,
+        timeLeft: 20 * 60,
         selectedPlacement: null,
         currentAnswer: null // Tanlangan javobni saqlash uchun
     },
@@ -18,70 +18,26 @@ const app = {
         }
     },
 
-    init: function() {
-        this.setupPhoneMask(); 
-    },
-
-    // --- TELEFON MASKASI ---
-    setupPhoneMask: function() {
-        const phoneInput = document.getElementById('telefon');
-        if (!phoneInput) return;
-        const prefix = "+998 ";
-        const setCursor = (el, pos) => {
-            setTimeout(() => { if (el.setSelectionRange) el.setSelectionRange(pos, pos); }, 0);
-        };
-
-        phoneInput.addEventListener('input', function(e) {
-            let value = this.value;
-            if (!value.startsWith(prefix)) this.value = prefix + value.replace(/^\+?9?9?8?\s?/, "");
-            let nums = this.value.substring(prefix.length).replace(/\D/g, '');
-            let formatted = "";
-            if (nums.length > 0) formatted += nums.substring(0, 2);
-            if (nums.length > 2) formatted += " " + nums.substring(2, 5);
-            if (nums.length > 5) formatted += " " + nums.substring(5, 7);
-            if (nums.length > 7) formatted += " " + nums.substring(7, 9);
-            this.value = (prefix + formatted).substring(0, 19);
-            setCursor(this, this.value.length);
-        });
-        // focus, click va keydown eventlari siz yozganingizdek qoladi...
-    },
-
     goToSection: function(id) {
         document.querySelectorAll('section').forEach(s => {
-            s.classList.remove('active', 'fade-in'); 
+            s.classList.remove('active', 'fade-in');
             s.classList.add('hidden');
         });
         const target = document.getElementById(`section-${id}`);
-        target.classList.remove('hidden'); 
+        target.classList.remove('hidden');
         target.classList.add('active', 'fade-in');
         window.scrollTo(0, 0);
         if (id === 3) this.startTest();
     },
 
-    handleFormSubmit: function(e) {
-        e.preventDefault();
-        const ism = document.getElementById('ism').value.trim();
-        const telefonRaw = document.getElementById('telefon').value;
-        const guruh = document.getElementById('guruh').value;
-        const vaqt = document.getElementById('vaqt').value;
-        const cleanPhone = telefonRaw.replace(/\D/g, '');
-        
-        if (cleanPhone.length === 12 && cleanPhone.startsWith('998') && ism) { 
-            this.state.userData = { ism, telefon: "+" + cleanPhone, guruh, vaqt }; 
-            this.goToSection(3); 
-        } else {
-            alert("Iltimos, ma'lumotlarni to'g'ri kiriting!");
-        }
-    },
-
     // --- TESTNI BOSHLASH ---
     startTest: function() {
         this.shuffleArray(questions); // Savollar aralashadi
-        this.state.currentQ = 0; 
-        this.state.score = 0; 
+        this.state.currentQ = 0;
+        this.state.score = 0;
         this.state.timeLeft = 20 * 60;
-        this.renderQuestion(); 
-        this.startTimer(); 
+        this.renderQuestion();
+        this.startTimer();
         document.getElementById('nextBtn').innerText = "KEYINGI >>";
     },
 
@@ -93,9 +49,9 @@ const app = {
             const m = Math.floor(this.state.timeLeft / 60);
             const s = this.state.timeLeft % 60;
             timerEl.innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-            if (this.state.timeLeft <= 0) { 
-                clearInterval(this.state.timer); 
-                this.finishTest(); 
+            if (this.state.timeLeft <= 0) {
+                clearInterval(this.state.timer);
+                this.finishTest();
             }
         }, 1000);
     },
@@ -105,7 +61,7 @@ const app = {
         const container = document.getElementById('questionArea');
         document.getElementById('qProgress').innerText = `SAVOL ${this.state.currentQ + 1} / ${questions.length}`;
         document.getElementById('progressBar').style.width = `${((this.state.currentQ) / questions.length) * 100}%`;
-        
+
         let html = `<div class="question-text">${q.q}</div><div class="options-grid">`;
         q.v.forEach((opt, idx) => {
             html += `<div class="option-card" onclick="app.selectOption(${idx}, this)">
@@ -113,15 +69,15 @@ const app = {
                         <span>${opt}</span>
                      </div>`;
         });
-        html += `</div>`; 
-        container.innerHTML = html; 
+        html += `</div>`;
+        container.innerHTML = html;
         document.getElementById('nextBtn').disabled = true;
     },
 
     selectOption: function(idx, el) {
         document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-        el.classList.add('selected'); 
-        this.state.currentAnswer = idx; 
+        el.classList.add('selected');
+        this.state.currentAnswer = idx;
         document.getElementById('nextBtn').disabled = false;
     },
 
@@ -138,24 +94,24 @@ const app = {
     },
 
     finishTest: function() {
-        clearInterval(this.state.timer); 
-        this.calculateResults(); 
+        clearInterval(this.state.timer);
+        this.calculateResults();
         this.goToSection(4);
     },
 
     calculateResults: function() {
-        const score = this.state.score; 
-        const total = questions.length; 
+        const score = this.state.score;
+        const total = questions.length;
         const percent = Math.round((score / total) * 100);
-        
+
         let grade = 'F', colorClass = 'grade-F', msg = "Asoslarni o'rganish kerak.";
         if (percent >= 90) { grade = 'A'; colorClass = 'grade-A'; msg = "A'lo! Siz Python Pro."; }
         else if (percent >= 75) { grade = 'B'; colorClass = 'grade-B'; msg = "Yaxshi natija."; }
         else if (percent >= 60) { grade = 'C'; colorClass = 'grade-C'; msg = "O'rtacha."; }
-        
+
         document.getElementById('finalScore').innerText = `${score} / ${total}`;
-        const badge = document.getElementById('gradeBadge'); 
-        badge.className = `grade-badge ${colorClass}`; 
+        const badge = document.getElementById('gradeBadge');
+        badge.className = `grade-badge ${colorClass}`;
         badge.innerText = grade;
         document.getElementById('analysisText').innerText = `Natija: ${percent}%. ${msg}`;
     },
@@ -167,30 +123,11 @@ const app = {
         document.getElementById('submitResultBtn').disabled = false;
     },
 
-    submitResults: async function() {
-        const btn = document.getElementById('submitResultBtn'); 
-        btn.innerText = "YUBORILMOQDA..."; 
-        btn.disabled = true;
-        
-        const resultData = {
-            ism: this.state.userData.ism, 
-            telefon: this.state.userData.telefon, 
-            guruh: this.state.userData.guruh, 
-            vaqt: this.state.userData.vaqt,
-            ball: this.state.score, 
-            jami: questions.length, 
-            foiz: Math.round((this.state.score / questions.length) * 100),
-            baho: document.getElementById('gradeBadge').innerText, 
-            boshlanish: this.state.selectedPlacement,
-            sana: new Date().toLocaleString()
-        };
-
-        if (window.sendToTelegram) {
-            await window.sendToTelegram(resultData);
-        }
-        btn.style.display = 'none'; 
-        document.getElementById('successMsg').style.display = 'block';
+    submitResults: function() {
+        const btn = document.getElementById('submitResultBtn');
+        btn.style.display = 'none';
+        const message = document.getElementById('successMsg');
+        message.textContent = 'Tanlov: ' + this.state.selectedPlacement + '. Natija hech qayerga yuborilmadi.';
+        message.style.display = 'block';
     }
 };
-
-window.addEventListener('DOMContentLoaded', () => app.init());

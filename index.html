@@ -1,10 +1,10 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PYTHON BOOTCAMP — CLEAN CSS</title>
-    
+
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -16,13 +16,13 @@
     <div class="scanlines"></div>
 
     <div class="container">
-        
+
         <!-- BO'LIM 1: HERO -->
         <section id="section-1" class="hero fade-in active">
-            
+
             <h1 class="hero-title glitch">PYTHON BOOTCAMP</h1>
             <div class="hero-subtitle">■ 2 HAFTA — NOLDAN PROFESSIONAL OOP DARAJASIGA ■</div>
-            
+
             <p class="mission">
                 "Har bir kun oldingi kunning ustiga quriladi. Mantiqiy ketma-ketlik bilan."
             </p>
@@ -35,7 +35,7 @@
                 <!-- 1-HAFTA -->
                 <div class="week-column week-col-1">
                     <h3 class="text-green">HAFTA 01: ASOSLAR</h3>
-                    
+
                     <div class="day-node">
                         <div class="day-header"><div class="day-badge">0.1</div><div class="day-title">KUN 01: SETUP & VARS</div></div>
                         <div class="day-desc">
@@ -89,7 +89,7 @@
                 <!-- 2-HAFTA -->
                 <div class="week-column week-col-2">
                     <h3 class="text-cyan">HAFTA 02: OOP</h3>
-                    
+
                     <div class="day-node">
                         <div class="day-header"><div class="day-badge">1.0</div><div class="day-title">KUN 08: DICTS & SETS</div></div>
                         <div class="day-desc">
@@ -155,68 +155,9 @@
                 </div>
             </div>
 
-            <button class="btn" onclick="app.goToSection(2)">Kursga yozilish</button>
+            <button class="btn" onclick="app.goToSection(3)">Python testini boshlash</button>
         </section>
 
-
-        <!-- BO'LIM 2: FORMA -->
-        <section id="section-2" class="form-section hidden">
-            <div class="terminal-window fade-in">
-                <div class="terminal-header">
-                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
-                    <span>// FOYDALANUVCHI_ANIQLASH.exe</span>
-                </div>
-                <div class="card form-content">
-                    <h2 class="text-center" style="margin-bottom:25px;">UMUMIY MA'LUMOTLAR</h2>
-                    
-                    <form id="regForm" onsubmit="app.handleFormSubmit(event)">
-                        <div class="form-group">
-                            <label>Ism Familiya</label>
-                            <div class="input-wrapper">
-                                <input type="text" id="ism" placeholder="Ism Familiya" required>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Telefon raqam</label>
-                            <div class="input-wrapper">
-                                <input type="tel" id="telefon" placeholder="+998 XX XXX XX XX" required>
-                            </div>
-                            <div id="phoneError" class="error-msg">⚠ Notog'ri format</div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Guruh</label>
-                            <div class="input-wrapper">
-                                <select id="guruh" required>
-                                    <option value="" disabled selected>-- GURUHNI TANLANG --</option>
-                                    <optgroup label="Yevro">
-                                        <option value="25-101">25-101</option><option value="25-102">25-102</option><option value="25-103">25-103</option>
-                                    </optgroup>
-                                    <optgroup label="Uzbek">
-                                        <option value="25-201">25-201</option><option value="25-202">25-202</option><option value="25-203">25-203</option><option value="25-204">25-204</option><option value="25-205">25-205</option>
-                                        <option value="25-206">25-206</option><option value="25-207">25-207</option><option value="25-208">25-208</option><option value="25-209">25-209</option><option value="25-210">25-210</option>
-                                        <option value="25-211">25-211</option><option value="25-212">25-212</option><option value="25-213">25-213</option><option value="25-214">25-214</option><option value="25-215">25-215</option><option value="25-216">25-216</option>
-                                    </optgroup>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Qulay vaqt</label>
-                            <div class="input-wrapper">
-                                <select id="vaqt" required>
-                                    <option value="" disabled selected>-- Qaysi vaqt siz uchun qulay --</option>
-                                    <option value="14:00-15:20">14:00-15:20</option><option value="16:00-17-20">16:00-17:20</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn">TESTGA KIRISH</button>
-                    </form>
-                </div>
-            </div>
-        </section>
 
 
         <!-- BO'LIM 3: TEST -->
@@ -252,7 +193,7 @@
 
                 <div class="text-center">
                     <h3 style="animation: glitch 2s infinite; margin-bottom:30px; font-size:1.2rem;">QAYERDAN BOSHLASHNI XOHLAYSIZ?</h3>
-                    
+
                     <div class="placement-options">
                         <div class="placement-card" id="cardStartBasic" onclick="app.selectPlacement('Boshidan (O\'zgaruvchilardan)', this)">
                             <div class="checkmark">✓</div>
@@ -269,10 +210,10 @@
                         </div>
                     </div>
 
-                    <button id="submitResultBtn" class="btn" onclick="app.submitResults()" disabled>YUBORISH</button>
-                    
+                    <button id="submitResultBtn" class="btn" onclick="app.submitResults()" disabled>TANLOVNI KO‘RISH</button>
+
                     <div id="successMsg" class="success-msg">
-                        Siz Muvoffaqiyatli ro'yxatdan o'tdingiz 
+                        Natija faqat shu sahifada ko‘rinadi.
                     </div>
                 </div>
             </div>
@@ -281,12 +222,6 @@
     </div>
     <script src="questions.js"></script>
     <script src="script.js"></script>
-    <script src="message.js"></script>
 </body>
 
 </html>
-
-
-
-
-
